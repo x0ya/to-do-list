@@ -7,11 +7,11 @@ export interface ListValue {
 }
 
 const App = () => {
-  const [list, setList] = useState<ListValue>({} as ListValue);
+  const [list, setList] = useState<ListValue[]>([]);
   // console.log(list)
   return (
     <>
-      <SearchInput onAdd={(text) => setList({...list ,text})}></SearchInput>
+      <SearchInput onAdd={(text) => setList([...list, { text }])}></SearchInput>
       <TaskList list={list}></TaskList>
     </>
   );

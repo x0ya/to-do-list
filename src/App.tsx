@@ -2,12 +2,17 @@ import { useState } from "react";
 import SearchInput from "./components/SearchInput";
 import TaskList from "./components/TaskList";
 
+export interface ListValue {
+  text: string;
+}
+
 const App = () => {
-  const [list, setList] = useState("");
+  const [list, setList] = useState<ListValue>({} as ListValue);
+  // console.log(list)
   return (
     <>
-      <SearchInput onAdd={(text) => setList(text)}></SearchInput>
-      <TaskList onAdd={()=}></TaskList>
+      <SearchInput onAdd={(text) => setList({...list ,text})}></SearchInput>
+      <TaskList list={list}></TaskList>
     </>
   );
 };

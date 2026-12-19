@@ -1,8 +1,15 @@
+import { List } from "@chakra-ui/react";
+import type { ListValue } from "../App";
+
 interface Props {
-  onAdd: () => string;
+    list: ListValue;
 }
-const TaskList = ({ onAdd }: Props) => {
-  return <div>TaskList</div>;
+const TaskList = ({list} : Props) => {
+  return (
+    <List.Root>
+        <List.Item>{list.text}</List.Item>
+    </List.Root>
+  );
 };
 
 export default TaskList;

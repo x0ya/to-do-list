@@ -1,13 +1,17 @@
 import { Box, Button, Group, Input } from "@chakra-ui/react";
 import { useForm } from "react-hook-form";
 
+interface Props{
+    onAdd: (searchText: string) => void;
+}
+
 interface FormValues {
   searchText: string;
 }
 
-const SearchInput = () => {
+const SearchInput = ({onAdd}: Props) => {
   const { register, handleSubmit } = useForm<FormValues>();
-  const onSubmit = handleSubmit((data) => console.log(data.searchText));
+  const onSubmit = handleSubmit((data) => onAdd(data.searchText));
   return (
     <Box padding="20px">
       <form onSubmit={onSubmit}>

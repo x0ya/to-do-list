@@ -3,25 +3,23 @@ import type { ListValue } from "../App";
 
 interface Props {
   list: ListValue[];
+  onDelete: (id: number) => void;
 }
-const TaskList = ({ list }: Props) => {
-  if (list.length == 0) return
+const TaskList = ({ list, onDelete }: Props) => {
+  if (list.length === 0) return null;
   return (
-    <>
-      <HStack>
-        <List.Root marginLeft="40px">
-          {list.map((list, index) => (
-            <>
-              <HStack marginBottom="20px">
-                <li key={index}>{list.text}</li>
-                <Button onClick={(e)=>console.log(index)}>Delete</Button>
-              </HStack>
-            </>
+    <HStack>
+      <List.Root marginLeft="40px">
+        <List.Item>
+          {list.map((task, index) => (
+            <HStack marginBottom="20px" key={index}>
+              <li>{task.text}</li>
+              <Button onClick={() => onDelete(task.id)}>Delete</Button>
+            </HStack>
           ))}
-        </List.Root>
-        
-      </HStack>
-    </>
+        </List.Item>
+      </List.Root>
+    </HStack>
   );
 };
 

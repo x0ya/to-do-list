@@ -8,7 +8,8 @@ export interface ListValue {
 
 const App = () => {
   const [list, setList] = useState<ListValue[]>([]);
-  // console.log(list)
+  console.log(list);
+  console.log(list[2]);
   return (
     <>
       <SearchInput onAdd={(text) => setList([...list, { text }])}></SearchInput>

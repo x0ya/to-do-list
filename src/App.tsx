@@ -1,6 +1,4 @@
-import { useState } from "react";
-import SearchInput from "./components/SearchInput";
-import TaskList from "./components/TaskList";
+import TodoList from "./components/ToDoList";
 
 export interface ListValue {
   text: string;
@@ -8,12 +6,9 @@ export interface ListValue {
 }
 
 const App = () => {
-  const [list, setList] = useState<ListValue[]>([]);
+
   return (
-    <>
-      <SearchInput onAdd={(text) => setList([...list, { text, id:Date.now() }])}></SearchInput>
-      <TaskList list={list} onDelete={(id) => setList(list.filter(listItem => listItem.id !== id))}></TaskList>
-    </>
+      <TodoList></TodoList>
   );
 };
 

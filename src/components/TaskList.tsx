@@ -10,14 +10,13 @@ const TaskList = ({ list, onDelete }: Props) => {
   return (
     <HStack>
       <List.Root marginLeft="40px">
-        <List.Item>
-          {list.map((task) => (
-            <HStack marginBottom="20px" key={task.id}>
-              <li>{task.text}</li>
-              <Button onClick={() => onDelete(task.id)}>Delete</Button>
-            </HStack>
-          ))}
-        </List.Item>
+        {list.map((task) => (
+          <HStack marginBottom="20px" key={task.id}>
+            <List.Item>{task.text}</List.Item>
+            <Button onClick={() => onDelete(task.id)}>Delete</Button>
+            <Button>Edit</Button>
+          </HStack>
+        ))}
       </List.Root>
     </HStack>
   );

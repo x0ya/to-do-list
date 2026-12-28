@@ -1,25 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
-
-interface Todo {
-  id: number;
-  title: string;
-  userId: number;
-  completed: boolean;
-}
+import UseTodos from "../hooks/useTodos";
 
 const TodoList = () => {
-  const FetchTodos = () =>
-      axios
-      .get<Todo []>('https://jsonplaceholder.typicode.com/todos')
-      .then(res => res.data)
-    
-  const {data: todos} = useQuery({
-    queryKey: ['todos'],
-    queryFn: FetchTodos
-  })
+  const { data: todos, error, isLoading } = UseTodos();
 
-  // if (error) return <p>{error}</p>;
+  if (isLoading) return <p>Loading...</p>;
+  if (error) return <p>{error.message}</p>;
 
   return (
     <ul className="list-group">

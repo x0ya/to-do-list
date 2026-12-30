@@ -8,7 +8,7 @@ export interface Todo {
   completed: boolean;
 }
 
-const UseTodos = () => {
+const useTodos = () => {
     const FetchTodos = () =>
           axios
           .get<Todo []>('https://jsonplaceholder.typicode.com/todos')
@@ -21,4 +21,4 @@ const UseTodos = () => {
   })
 }
 
-export default UseTodos
+export default useTodos

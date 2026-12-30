@@ -1,7 +1,7 @@
-import UseTodos from "../hooks/useTodos";
+import useTodos from "../hooks/useTodos";
 
 const TodoList = () => {
-  const { data: todos, error, isLoading } = UseTodos();
+  const { data: todos, error, isLoading } = useTodos();
 
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>{error.message}</p>;

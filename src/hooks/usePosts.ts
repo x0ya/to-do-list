@@ -8,15 +8,19 @@ interface Post {
   userId: number;
 }
 
-const usePosts = () => {
+const usePosts = (userId: number | undefined) => {
     const FetchPosts = () => 
        axios
-        .get<Post []>('https://jsonplaceholder.typicode.com/posts')
+        .get<Post []>('https://jsonplaceholder.typicode.com/posts', {
+          params: {
+            userId
+          }
+        })
         .then(res => res.data)
     
   return (
     useQuery<Post [], Error>({
-        queryKey: ['posts'],
+        queryKey: userId ? ['users' ,userId, 'posts'] : ['posts'],
         queryFn: FetchPosts
     })
   )

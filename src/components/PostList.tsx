@@ -1,13 +1,19 @@
+import { useState } from "react";
 import usePosts from "../hooks/usePosts";
 
 const PostList = () => {
-  const { data: posts, error } = usePosts();
+  const [userId, setUserId] = useState<number>();
+  const { data: posts, error } = usePosts(userId);
 
   if (error) return <p>{error.message}</p>;
 
   return (
     <>
-      <select className="form-control mb-3 mt-3">
+      <select
+        onChange={(event) => setUserId(parseInt(event.target.value))}
+        value={userId}
+        className="form-control mb-3 mt-3"
+      >
         <option value=""></option>
         <option value="1">User 1</option>
         <option value="2">User 2</option>

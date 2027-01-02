@@ -1,4 +1,4 @@
-import TodoList from "./components/ToDoList";
+import PostList from "./components/PostList";
 export interface ListValue {
   text: string;
   id: number;
@@ -7,9 +7,10 @@ export interface ListValue {
 const App = () => {
   return (
     <>
-      <TodoList></TodoList>
+      <PostList></PostList>
     </>
   );
+  
 };
 
 export default App;

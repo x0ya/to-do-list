@@ -6,7 +6,19 @@ import "bootstrap/dist/css/bootstrap.css";
 import "./index.css";
 import App from "./App.tsx";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 3,
+      gcTime: 3000,
+      staleTime: 10*1000,
+      refetchOnMount: false,
+      refetchOnReconnect: false,
+      refetchOnWindowFocus:false
+
+    },
+  },
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
